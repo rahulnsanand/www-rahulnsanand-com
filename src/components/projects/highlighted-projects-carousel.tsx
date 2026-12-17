@@ -1,7 +1,7 @@
 "use client"
 
 import "./highlighted-projects-carousel.module.css"
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import useEmblaCarousel from "embla-carousel-react"
@@ -9,8 +9,10 @@ import Autoplay from "embla-carousel-autoplay"
 import {
   ArrowLeft,
   ArrowRight,
+  Article,
   GithubLogo,
   GlobeHemisphereWest,
+  YoutubeLogo,
 } from "@phosphor-icons/react/dist/ssr"
 import { type HighlightProject } from "@/lib/projects"
 
@@ -27,6 +29,50 @@ const HAND_DRAWN_DOT_PATHS = [
   "M9.1 2.1 C6.6 2, 3.4 3, 2.8 5.9 C2.1 9.5, 2.8 13.8, 7 14.9 C11.1 16, 15.2 13.8, 15.6 10 C16 6.5, 13.8 2.8, 9.1 2.1 Z",
   "M8.7 2.1 C5.8 2, 2.7 3.7, 2.4 6.8 C2 10.4, 4.1 14.9, 8.4 15.2 C12.6 15.5, 15.8 13.1, 15.5 9 C15.2 5.5, 13 2.2, 8.7 2.1 Z",
 ]
+
+type HighlightIconLinkProps = {
+  href: string
+  variant: string
+  label: string
+  title: string
+  isActiveTarget: boolean
+  isEnabled: boolean
+  children: ReactNode
+}
+
+function HighlightIconLink({
+  href,
+  variant,
+  label,
+  title,
+  isActiveTarget,
+  isEnabled,
+  children,
+}: HighlightIconLinkProps) {
+  const isInternal = href.startsWith("/")
+
+  return (
+    <Link
+      href={href}
+      className={`project-highlight-link project-highlight-link--icon project-highlight-link--${variant} u-theme-fade-target u-focus-ring-target${
+        isActiveTarget ? " project-highlight-link--active-target" : ""
+      }${!isEnabled ? " project-highlight-link--disabled" : ""}`}
+      target={isInternal ? undefined : "_blank"}
+      rel={isInternal ? undefined : "noreferrer noopener"}
+      aria-label={label}
+      title={isEnabled ? title : undefined}
+      aria-disabled={!isEnabled}
+      tabIndex={isEnabled ? 0 : -1}
+      onClick={(event) => {
+        if (!isEnabled) {
+          event.preventDefault()
+        }
+      }}
+    >
+      {children}
+    </Link>
+  )
+}
 
 export function HighlightedProjectsCarousel({
   projects,
@@ -269,6 +315,16 @@ export function HighlightedProjectsCarousel({
                       fetchPriority={index === 0 ? "high" : "auto"}
                       loading={index === 0 ? "eager" : "lazy"}
                     />
+                    {project.demoGifUrl && isCenterCard ? (
+                      <Image
+                        src={project.demoGifUrl}
+                        alt=""
+                        fill
+                        sizes="(max-width: 640px) 92vw, (max-width: 1024px) 82vw, 76vw"
+                        className="project-highlight-media project-highlight-media--demo"
+                        unoptimized
+                      />
+                    ) : null}
                   </div>
 
                   <div className="project-highlight-main">
@@ -278,53 +334,51 @@ export function HighlightedProjectsCarousel({
                         "A highlighted repository from Rahul NS Anand."}
                     </p>
                     <div className="project-highlight-links">
-                      <Link
+                      <HighlightIconLink
                         href={project.htmlUrl}
-                        className={`project-highlight-link project-highlight-link--icon project-highlight-link--github u-theme-fade-target u-focus-ring-target${
-                          project.cardClickTarget === "github"
-                            ? " project-highlight-link--active-target"
-                            : ""
-                        }${!isCenterCard ? " project-highlight-link--disabled" : ""}`}
-                        aria-disabled={!isCenterCard}
-                        tabIndex={isCenterCard ? 0 : -1}
-                        title={isCenterCard ? "GitHub" : undefined}
-                        onClick={(event) => {
-                          if (!isCenterCard) {
-                            event.preventDefault()
-                          }
-                        }}
-                        target="_blank"
-                        rel="noreferrer noopener"
-                        aria-label={`Open ${project.displayTitle} on GitHub`}
+                        variant="github"
+                        label={`Open ${project.displayTitle} on GitHub`}
+                        title="GitHub"
+                        isActiveTarget={project.cardClickTarget === "github"}
+                        isEnabled={isCenterCard}
                       >
                         <GithubLogo size={16} weight="duotone" aria-hidden="true" />
-                      </Link>
+                      </HighlightIconLink>
                       {project.homepage ? (
-                        <Link
+                        <HighlightIconLink
                           href={project.homepage}
-                          className={`project-highlight-link project-highlight-link--icon project-highlight-link--website u-theme-fade-target u-focus-ring-target${
-                            project.cardClickTarget === "website"
-                              ? " project-highlight-link--active-target"
-                              : ""
-                          }${!isCenterCard ? " project-highlight-link--disabled" : ""}`}
-                          target="_blank"
-                          rel="noreferrer noopener"
-                          aria-label={`Open ${project.displayTitle} website`}
-                          title={isCenterCard ? "Website" : undefined}
-                          aria-disabled={!isCenterCard}
-                          tabIndex={isCenterCard ? 0 : -1}
-                          onClick={(event) => {
-                            if (!isCenterCard) {
-                              event.preventDefault()
-                            }
-                          }}
+                          variant="website"
+                          label={`Open ${project.displayTitle} website`}
+                          title="Website"
+                          isActiveTarget={project.cardClickTarget === "website"}
+                          isEnabled={isCenterCard}
                         >
-                          <GlobeHemisphereWest
-                            size={16}
-                            weight="duotone"
-                            aria-hidden="true"
-                          />
-                        </Link>
+                          <GlobeHemisphereWest size={16} weight="duotone" aria-hidden="true" />
+                        </HighlightIconLink>
+                      ) : null}
+                      {project.links.youtubeUrl ? (
+                        <HighlightIconLink
+                          href={project.links.youtubeUrl}
+                          variant="youtube"
+                          label={`Watch ${project.displayTitle} on YouTube`}
+                          title="YouTube"
+                          isActiveTarget={false}
+                          isEnabled={isCenterCard}
+                        >
+                          <YoutubeLogo size={16} weight="duotone" aria-hidden="true" />
+                        </HighlightIconLink>
+                      ) : null}
+                      {project.links.blogUrl ? (
+                        <HighlightIconLink
+                          href={project.links.blogUrl}
+                          variant="blog"
+                          label={`Read about ${project.displayTitle}`}
+                          title="Blog post"
+                          isActiveTarget={false}
+                          isEnabled={isCenterCard}
+                        >
+                          <Article size={16} weight="duotone" aria-hidden="true" />
+                        </HighlightIconLink>
                       ) : null}
                     </div>
                   </div>

@@ -351,9 +351,29 @@ collections:
                   public_folder: /projects,
                 }
               - { name: websiteUrl, label: Website URL, widget: string, required: false }
-              - { name: youtubeUrl, label: YouTube URL, widget: string, required: false }
-              - { name: blogUrl, label: Blog URL, widget: string, required: false }
-              - { name: demoGifUrl, label: Demo GIF URL, widget: string, required: false }
+              - {
+                  name: youtubeUrl,
+                  label: YouTube URL,
+                  widget: string,
+                  required: false,
+                  hint: Adds a YouTube button to the card.,
+                }
+              - {
+                  name: blogUrl,
+                  label: Blog URL,
+                  widget: string,
+                  required: false,
+                  hint: Adds a blog button. A site path like /blogs/my-post or a full link.,
+                }
+              - {
+                  name: demoGifUrl,
+                  label: Demo GIF,
+                  widget: image,
+                  required: false,
+                  media_folder: /public/projects,
+                  public_folder: /projects,
+                  hint: Plays over the preview image on the front card. Hidden for visitors who prefer reduced motion.,
+                }
               - {
                   name: cardClickTarget,
                   label: Card click target,

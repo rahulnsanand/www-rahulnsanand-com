@@ -93,6 +93,15 @@ function sanitizeExternalUrl(value: unknown): string | null {
   }
 }
 
+function sanitizeLinkOrPath(value: unknown): string | null {
+  const normalized = normalizeText(value, 2000);
+  if (normalized.startsWith("/") && !normalized.startsWith("//")) {
+    return normalized;
+  }
+
+  return sanitizeExternalUrl(normalized);
+}
+
 function sanitizeImageUrl(value: unknown): string {
   const normalized = normalizeText(value, 2000);
   if (normalized.startsWith("/")) {
@@ -166,7 +175,7 @@ function toProjectBase(item: unknown): GithubProject | null {
   const githubUrl = sanitizeExternalUrl(config.githubUrl) ?? `https://github.com/${repoInfo.fullName}`;
   const websiteUrl = sanitizeExternalUrl(config.websiteUrl);
   const youtubeUrl = sanitizeExternalUrl(config.youtubeUrl);
-  const blogUrl = sanitizeExternalUrl(config.blogUrl);
+  const blogUrl = sanitizeLinkOrPath(config.blogUrl);
   const language = normalizeText(config.language, 80) || null;
   const updatedAt = normalizeText(config.updatedAt, 40) || DEFAULT_UPDATED_AT;
   const preferredCardClickTarget = parseCardClickTarget(config.cardClickTarget) ?? configuredDefaultCardClickTarget;
@@ -209,7 +218,7 @@ function toHighlightedProject(item: unknown): HighlightProject | null {
   const base = toProjectBase(config);
   if (!base) return null;
 
-  const demoGifUrl = sanitizeExternalUrl(config.demoGifUrl) ?? null;
+  const demoGifUrl = sanitizeLinkOrPath(config.demoGifUrl);
 
   return {
     ...base,

@@ -93,6 +93,20 @@
   object-fit: cover;
 }
 
+:global(.project-highlight-media--demo) {
+  z-index: 1;
+}
+
+:global(html.perf-lite .project-highlight-media--demo) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.project-highlight-media--demo) {
+    display: none;
+  }
+}
+
 :global(.project-highlight-main) {
   position: absolute;
   inset-inline: 0;

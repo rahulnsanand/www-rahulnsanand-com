@@ -23,9 +23,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `https://www.rahulnsanand.com/blogs/papyra-next-to-syncthing-git-and-obsidian`, lastModified: new Date("2026-11-03T15:31:04.204Z"), changeFrequency: "weekly", priority: 0.8 },
     { url: `https://www.rahulnsanand.com/blogs/papyra-self-hosted-notes-that-are-just-markdown-files`, lastModified: new Date("2026-11-03T15:31:04.204Z"), changeFrequency: "weekly", priority: 0.8 },
     { url: `https://www.rahulnsanand.com/contact`, lastModified: new Date("2026-11-03T15:31:04.204Z"), changeFrequency: "weekly", priority: 0.7 },
-    { url: `https://www.rahulnsanand.com/llms-full.txt`, lastModified: new Date("2026-12-17T09:36:36.754Z"), changeFrequency: "weekly", priority: 0.7 },
-    { url: `https://www.rahulnsanand.com/llms.txt`, lastModified: new Date("2026-12-17T09:36:36.754Z"), changeFrequency: "weekly", priority: 0.7 },
+    { url: `https://www.rahulnsanand.com/llms-full.txt`, lastModified: new Date("2026-12-17T09:39:54.444Z"), changeFrequency: "weekly", priority: 0.7 },
+    { url: `https://www.rahulnsanand.com/llms.txt`, lastModified: new Date("2026-12-17T09:39:54.444Z"), changeFrequency: "weekly", priority: 0.7 },
     { url: `https://www.rahulnsanand.com/projects`, lastModified: new Date("2026-11-03T15:31:04.204Z"), changeFrequency: "weekly", priority: 0.7 },
-    { url: `https://www.rahulnsanand.com/seo/content-index.json`, lastModified: new Date("2026-12-17T09:36:36.754Z"), changeFrequency: "weekly", priority: 0.7 },
+    { url: `https://www.rahulnsanand.com/seo/content-index.json`, lastModified: new Date("2026-12-17T09:39:54.444Z"), changeFrequency: "weekly", priority: 0.7 },
   ];
 }
