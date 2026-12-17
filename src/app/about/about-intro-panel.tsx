@@ -1,26 +1,8 @@
 import "./about-intro-panel.module.css";
-import {
-  Code,
-  DevToLogo,
-  DiscordLogo,
-  EnvelopeSimple,
-  GithubLogo,
-  LinkedinLogo,
-  MediumLogo,
-  YoutubeLogo,
-} from "@phosphor-icons/react/dist/ssr";
+import { EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
-import { aboutContent, type AboutSocialIcon } from "@/lib/about";
-
-const socialIcons = {
-  github: GithubLogo,
-  youtube: YoutubeLogo,
-  linkedin: LinkedinLogo,
-  medium: MediumLogo,
-  devto: DevToLogo,
-  leetcode: Code,
-  discord: DiscordLogo,
-} satisfies Record<AboutSocialIcon, typeof GithubLogo>;
+import { getSocialIcon } from "@/components/ui/social-icons";
+import { aboutContent } from "@/lib/about";
 
 export function AboutIntroPanel() {
   const { profile } = aboutContent;
@@ -33,7 +15,7 @@ export function AboutIntroPanel() {
       <div className="about-intro-actions">
         <div className="about-intro-socials" aria-label="Social profiles">
           {profile.socialLinks.map((social) => {
-            const Icon = socialIcons[social.icon];
+            const Icon = getSocialIcon(social.icon);
             return (
               <a
                 key={social.href}

@@ -8,7 +8,7 @@ export function ThemeLogo() {
   return (
     <span className="site-logo-stack" aria-label={siteContent.logoAlt}>
       <FadeInImage
-        src="/logo-light.png"
+        src={siteContent.logoLight || "/logo-light.png"}
         alt={siteContent.logoAlt}
         frameClassName="site-logo-variant site-logo-variant--light"
         imageClassName="site-logo-image"
@@ -18,7 +18,7 @@ export function ThemeLogo() {
         priority
       />
       <FadeInImage
-        src="/logo-dark.png"
+        src={siteContent.logoDark || "/logo-dark.png"}
         alt=""
         aria-hidden="true"
         frameClassName="site-logo-variant site-logo-variant--dark"

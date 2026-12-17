@@ -12,6 +12,8 @@ export type SiteContent = {
   defaultTitle: string;
   titleTemplate: string;
   defaultDescription: string;
+  logoLight: string;
+  logoDark: string;
   logoAlt: string;
   homeAriaLabel: string;
   nav: SiteNavItem[];

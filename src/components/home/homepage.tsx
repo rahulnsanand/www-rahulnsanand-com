@@ -1,29 +1,11 @@
 import "./homepage.module.css";
-import {
-  ArrowUpRight,
-  Code,
-  DevToLogo,
-  DiscordLogo,
-  GithubLogo,
-  LinkedinLogo,
-  MediumLogo,
-  YoutubeLogo,
-} from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { FooterAccentText } from "@/components/layout/site-footer-accent";
-import { aboutContent, type AboutSocialIcon } from "@/lib/about";
+import { getSocialIcon } from "@/components/ui/social-icons";
+import { aboutContent } from "@/lib/about";
 import { homeContent } from "@/lib/home";
-
-const socialIcons = {
-  github: GithubLogo,
-  youtube: YoutubeLogo,
-  linkedin: LinkedinLogo,
-  medium: MediumLogo,
-  devto: DevToLogo,
-  leetcode: Code,
-  discord: DiscordLogo,
-} satisfies Record<AboutSocialIcon, typeof GithubLogo>;
 
 // The handwritten background words are laid out on a fixed 760x500 canvas, stepping right and down
 // per line so any number of words configured in `home.json` stays inside the artboard.
@@ -143,7 +125,7 @@ export function Homepage() {
         </div>
         <div className="home-portals" aria-label="Digital portals">
           {profile.socialLinks.map((portal) => {
-            const Icon = socialIcons[portal.icon];
+            const Icon = getSocialIcon(portal.icon);
             return (
               <a
                 key={portal.href}

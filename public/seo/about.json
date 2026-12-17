@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-07T16:21:42.675Z",
+  "generatedAt": "2026-12-17T09:36:36.740Z",
   "siteUrl": "https://www.rahulnsanand.com",
   "about": {
     "profile": {
@@ -32,6 +32,11 @@
           "icon": "devto",
           "href": "https://dev.to/rahulnsanand",
           "label": "Dev.to"
+        },
+        {
+          "icon": "discord",
+          "href": "https://discord.gg/KQNsjGAUUz",
+          "label": "Discord"
         }
       ],
       "primaryLinks": [
