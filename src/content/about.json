@@ -7,7 +7,7 @@
   "profile": {
     "name": "Rahul NS Anand",
     "headline": "just another engineer",
-    "avatarUrl": "https://github.com/rahulnsanand.png",
+    "avatarUrl": "/profile/DJI_20261123115813_0131_D.webp",
     "timezone": "Asia/Bangalore",
     "socialLinks": [
       {
@@ -62,23 +62,28 @@
       "items": [
         {
           "name": "C Sharp",
-          "tool": "csharp"
+          "tool": "csharp",
+          "iconUrl": ""
         },
         {
           "name": "Java",
-          "tool": "java"
+          "tool": "java",
+          "iconUrl": ""
         },
         {
           "name": "SQL",
-          "tool": "sql"
+          "tool": "sql",
+          "iconUrl": ""
         },
         {
           "name": "TypeScript",
-          "tool": "typescript"
+          "tool": "typescript",
+          "iconUrl": ""
         },
         {
           "name": "CSS3",
-          "tool": "css3"
+          "tool": "css3",
+          "iconUrl": ""
         }
       ]
     },
@@ -87,11 +92,13 @@
       "items": [
         {
           "name": "React",
-          "tool": "react"
+          "tool": "react",
+          "iconUrl": ""
         },
         {
           "name": ".NET",
-          "tool": "dotnet"
+          "tool": "dotnet",
+          "iconUrl": ""
         }
       ]
     },
@@ -100,11 +107,13 @@
       "items": [
         {
           "name": "Microsoft Azure",
-          "tool": "azure"
+          "tool": "azure",
+          "iconUrl": ""
         },
         {
           "name": "Firebase",
-          "tool": "firebase"
+          "tool": "firebase",
+          "iconUrl": ""
         }
       ]
     },
@@ -113,27 +122,33 @@
       "items": [
         {
           "name": "Docker",
-          "tool": "docker"
+          "tool": "docker",
+          "iconUrl": ""
         },
         {
           "name": "Nginx",
-          "tool": "nginx"
+          "tool": "nginx",
+          "iconUrl": ""
         },
         {
           "name": "Git",
-          "tool": "git"
+          "tool": "git",
+          "iconUrl": ""
         },
         {
           "name": "Shell Script",
-          "tool": "shell"
+          "tool": "shell",
+          "iconUrl": ""
         },
         {
           "name": "YAML",
-          "tool": "yaml"
+          "tool": "yaml",
+          "iconUrl": ""
         },
         {
           "name": "Debian",
-          "tool": "debian"
+          "tool": "debian",
+          "iconUrl": ""
         }
       ]
     },
@@ -142,23 +157,28 @@
       "items": [
         {
           "name": "Android",
-          "tool": "android"
+          "tool": "android",
+          "iconUrl": ""
         },
         {
           "name": "Node.js",
-          "tool": "node"
+          "tool": "node",
+          "iconUrl": ""
         },
         {
           "name": "Power BI",
-          "tool": "powerbi"
+          "tool": "powerbi",
+          "iconUrl": ""
         },
         {
           "name": "Splunk",
-          "tool": "splunk"
+          "tool": "splunk",
+          "iconUrl": ""
         },
         {
           "name": "MariaDB",
-          "tool": "mariadb"
+          "tool": "mariadb",
+          "iconUrl": ""
         }
       ]
     },
@@ -167,11 +187,13 @@
       "items": [
         {
           "name": "Medium",
-          "tool": "medium"
+          "tool": "medium",
+          "iconUrl": ""
         },
         {
           "name": "Dev.to",
-          "tool": "devto"
+          "tool": "devto",
+          "iconUrl": ""
         }
       ]
     }
