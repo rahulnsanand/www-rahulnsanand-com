@@ -10,7 +10,7 @@ import { siteContent } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-const CMS_SCRIPT_URL = "https://unpkg.com/@sveltia/cms@%5E0.201.1/dist/sveltia-cms.js";
+const CMS_SCRIPT_URL = "https://unpkg.com/@sveltia/cms@%5E5.10.0/dist/sveltia-cms.js";
 
 const ADMIN_HTML = `<!doctype html>
 <html lang="en">

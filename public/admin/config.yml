@@ -25,7 +25,8 @@ backend:
 site_url: https://www.rahulnsanand.com
 display_url: https://www.rahulnsanand.com
 # Relative so the logo resolves against whichever origin the CMS is served from.
-logo_url: /logo-light.png
+logo:
+  src: /logo-light.png
 
 # Default upload target. Collections that store images elsewhere override this per field.
 media_folder: public/blog-covers
@@ -51,7 +52,7 @@ collections:
           name: description,
           label: Description,
           widget: text,
-          hint: Shown on cards, in search results and in social previews.,
+          hint: 'Shown on cards, in search results and in social previews.',
         }
       - {
           name: date,
@@ -62,7 +63,7 @@ collections:
           picker_utc: true,
           format: 'YYYY-MM-DD',
         }
-      - { name: tags, label: Tags, widget: list, default: [], allow_add: true }
+      - { name: tags, label: Tags, widget: list, default: [] }
       - {
           name: coverImage,
           label: Cover image,
@@ -89,7 +90,6 @@ collections:
       - name: site
         label: Site & navigation
         file: src/content/site.json
-        description: Name, canonical URL, SEO defaults, header navigation and the footer line.
         fields:
           - { name: name, label: Full name, widget: string }
           - { name: shortName, label: Short name, widget: string }
@@ -153,7 +153,6 @@ collections:
               name: backgroundWords,
               label: Handwritten background words,
               widget: list,
-              allow_add: true,
               hint: Drawn diagonally behind the intro. Three words fit best.,
             }
           - {
@@ -171,7 +170,6 @@ collections:
       - name: about
         label: About page
         file: src/content/about.json
-        description: Profile, tech stack badges and every experience entry.
         fields:
           - name: meta
             label: SEO
@@ -192,7 +190,9 @@ collections:
                   widget: image,
                   media_folder: /public/profile,
                   public_folder: /profile,
-                  hint: Upload a square photo or paste an image link.,
+                  hint: 'Uploads are cropped to a centred square. To pick the framing, click the pencil on the photo before uploading and crop at 1:1.',
+                  media_libraries:
+                    { all: { transformations: { raster_image: { width: 512, height: 512, fit: aspect-crop } } } },
                 }
               - { name: timezone, label: Timezone label, widget: string }
               - name: socialLinks
@@ -309,7 +309,7 @@ collections:
                       - { name: title, label: Title, widget: string }
                       - { name: role, label: Role or organisation, widget: string }
                       - { name: period, label: Period, widget: string, required: false }
-                      - { name: bullets, label: Bullets, widget: list, allow_add: true }
+                      - { name: bullets, label: Bullets, widget: list }
 
       - name: projects
         label: Projects page
@@ -409,7 +409,6 @@ collections:
       - name: blogs_page
         label: Blogs index page
         file: src/content/blogs-page.json
-        description: Headings, search and button copy on /blogs plus the shared post page labels.
         fields:
           - name: meta
             label: SEO
