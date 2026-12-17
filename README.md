@@ -108,15 +108,16 @@ straight to `main`, which triggers a normal deploy.
 | CMS entry | File | Covers |
 | --- | --- | --- |
 | Blog posts | `src/content/blog/*.md` | Create, edit and delete posts (front matter + markdown body) |
-| Site & navigation | `src/content/site.json` | Name, canonical URL, SEO defaults, header nav, footer line |
+| Site & navigation | `src/content/site.json` | Name, canonical URL, SEO defaults, header logos (light/dark), header nav, footer line |
 | Home page | `src/content/home.json` | Handwritten background words, headline, TL;DR, intro, CTA |
-| About page | `src/content/about.json` | Profile, timezone, social links, tech badges, every experience entry |
+| About page | `src/content/about.json` | Avatar, profile, timezone, social links, tech badges (built-in or custom icon), every experience entry |
 | Projects page | `src/content/projects.json` | Section headings and both project lists |
 | Blogs index page | `src/content/blogs-page.json` | Headings, search copy, buttons, byline, post-page labels |
 | Contact page | `src/content/contact.json` | Kicker, title, field labels, placeholders, status messages |
 | 404 page | `src/content/not-found.json` | Kicker, title, copy and quick links |
 
-Images uploaded from the CMS land in `public/blog-covers` (posts) or `public/projects` (projects).
+Every image field takes either an upload or a pasted image link. Uploads land in `public/blog-covers` (posts),
+`public/projects` (projects), `public/profile` (avatar), `public/brand` (logos) or `public/tech-icons` (custom tech badges).
 
 ### One-time setup
 

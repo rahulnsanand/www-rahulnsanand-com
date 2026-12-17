@@ -23,6 +23,7 @@ import {
   SiYaml,
 } from "react-icons/si"
 import type { IconType } from "react-icons"
+import Image from "next/image"
 import { FadeInImage } from "@/components/ui/fade-in-image"
 import { aboutContent } from "@/lib/about"
 
@@ -99,6 +100,21 @@ export function AboutProfileSummary() {
               <p className="about-tool-group-label u-font-heading">{group.category}</p>
               <div className="about-tool-badges">
                 {group.items.map((item) => {
+                  if (item.tool === "custom") {
+                    if (!item.iconUrl) return null
+
+                    return (
+                      <span
+                        key={`${group.category}-${item.name}`}
+                        className="about-tool-badge about-tool-badge--custom"
+                        data-tooltip={item.name}
+                        aria-label={`${item.name} in ${group.category}`}
+                      >
+                        <Image src={item.iconUrl} alt="" width={14} height={14} className="about-tool-icon about-tool-icon--image" />
+                      </span>
+                    )
+                  }
+
                   const Icon = toolIcons[item.tool]
                   if (!Icon) return null
 

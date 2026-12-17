@@ -5,7 +5,23 @@ export type AboutLink = {
   label: string;
 };
 
-export type AboutSocialIcon = "github" | "youtube" | "linkedin" | "medium" | "devto" | "leetcode" | "discord";
+export type AboutSocialIcon =
+  | "github"
+  | "youtube"
+  | "linkedin"
+  | "medium"
+  | "devto"
+  | "leetcode"
+  | "discord"
+  | "x"
+  | "instagram"
+  | "mastodon"
+  | "threads"
+  | "twitch"
+  | "stackoverflow"
+  | "spotify"
+  | "website"
+  | "email";
 
 export type AboutSocialLink = AboutLink & {
   icon: AboutSocialIcon;
@@ -35,6 +51,7 @@ export type TechTool = {
   name: string;
   /** Key into the icon/colour registry in `about-profile-summary.tsx`. */
   tool: string;
+  iconUrl?: string;
 };
 
 export type TechGroup = {

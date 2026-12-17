@@ -107,6 +107,22 @@ collections:
               hint: The literal %s is replaced with the page title.,
             }
           - { name: defaultDescription, label: Default meta description, widget: text }
+          - {
+              name: logoLight,
+              label: Logo (light theme),
+              widget: image,
+              media_folder: /public/brand,
+              public_folder: /brand,
+              hint: Upload an image or paste a link. Shown in the header in light mode.,
+            }
+          - {
+              name: logoDark,
+              label: Logo (dark theme),
+              widget: image,
+              media_folder: /public/brand,
+              public_folder: /brand,
+              hint: Upload an image or paste a link. Shown in the header in dark mode.,
+            }
           - { name: logoAlt, label: Logo alt text, widget: string }
           - { name: homeAriaLabel, label: Home link aria-label, widget: string }
           - name: nav
@@ -170,7 +186,14 @@ collections:
             fields:
               - { name: name, label: Name, widget: string }
               - { name: headline, label: Headline, widget: string }
-              - { name: avatarUrl, label: Avatar URL, widget: string }
+              - {
+                  name: avatarUrl,
+                  label: Avatar,
+                  widget: image,
+                  media_folder: /public/profile,
+                  public_folder: /profile,
+                  hint: Upload a square photo or paste an image link.,
+                }
               - { name: timezone, label: Timezone label, widget: string }
               - name: socialLinks
                 label: Social links
@@ -181,9 +204,32 @@ collections:
                       name: icon,
                       label: Icon,
                       widget: select,
-                      options: [github, youtube, linkedin, medium, devto, leetcode],
+                      options:
+                        [
+                          github,
+                          youtube,
+                          linkedin,
+                          medium,
+                          devto,
+                          leetcode,
+                          discord,
+                          x,
+                          instagram,
+                          mastodon,
+                          threads,
+                          twitch,
+                          stackoverflow,
+                          spotify,
+                          website,
+                          email,
+                        ],
                     }
-                  - { name: href, label: URL, widget: string }
+                  - {
+                      name: href,
+                      label: URL,
+                      widget: string,
+                      hint: For email use mailto:you@example.com.,
+                    }
                   - { name: label, label: Label, widget: string }
               - name: primaryLinks
                 label: Primary links
@@ -208,7 +254,9 @@ collections:
                   - name: tool
                     label: Icon and colour
                     widget: select
+                    hint: Pick custom to use your own icon below.
                     options:
+                      - custom
                       - android
                       - azure
                       - csharp
@@ -232,6 +280,15 @@ collections:
                       - sql
                       - typescript
                       - yaml
+                  - {
+                      name: iconUrl,
+                      label: Custom icon,
+                      widget: image,
+                      required: false,
+                      media_folder: /public/tech-icons,
+                      public_folder: /tech-icons,
+                      hint: Only used when the icon is custom. Upload an image or paste a link.,
+                    }
           - name: sections
             label: Sections
             widget: list
@@ -294,9 +351,29 @@ collections:
                   public_folder: /projects,
                 }
               - { name: websiteUrl, label: Website URL, widget: string, required: false }
-              - { name: youtubeUrl, label: YouTube URL, widget: string, required: false }
-              - { name: blogUrl, label: Blog URL, widget: string, required: false }
-              - { name: demoGifUrl, label: Demo GIF URL, widget: string, required: false }
+              - {
+                  name: youtubeUrl,
+                  label: YouTube URL,
+                  widget: string,
+                  required: false,
+                  hint: Adds a YouTube button to the card.,
+                }
+              - {
+                  name: blogUrl,
+                  label: Blog URL,
+                  widget: string,
+                  required: false,
+                  hint: Adds a blog button. A site path like /blogs/my-post or a full link.,
+                }
+              - {
+                  name: demoGifUrl,
+                  label: Demo GIF,
+                  widget: image,
+                  required: false,
+                  media_folder: /public/projects,
+                  public_folder: /projects,
+                  hint: Plays over the preview image on the front card. Hidden for visitors who prefer reduced motion.,
+                }
               - {
                   name: cardClickTarget,
                   label: Card click target,
