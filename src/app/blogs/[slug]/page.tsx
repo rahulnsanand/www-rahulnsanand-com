@@ -13,7 +13,10 @@ import { getAllBlogPosts, getBlogPostBySlug } from "@/lib/blog"
 import { formatBlogDate, getBlogMediaImage, parseYouTubeVideoId } from "@/lib/blog-shared"
 import { serializeJsonLd } from "@/lib/json-ld"
 import { blogsPageContent } from "@/lib/blogs-page"
-import { absoluteUrl, formatPageTitle, siteContent, siteUrl } from "@/lib/site"
+import { personId, socialImage, toAbsoluteUrl } from "@/lib/seo"
+import { absoluteUrl, formatPageTitle, siteContent } from "@/lib/site"
+
+const MAX_TITLE_LENGTH = 65
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>
@@ -35,34 +38,35 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   }
 
   const url = absoluteUrl(`/blogs/${post.slug}`)
-  const socialImage = getBlogMediaImage(post)
-  const imageUrl = socialImage
-    ? socialImage.startsWith("http")
-      ? socialImage
-      : `${siteUrl}${socialImage}`
-    : undefined
+  const mediaImage = getBlogMediaImage(post)
+  const imageUrl = mediaImage ? toAbsoluteUrl(mediaImage) : toAbsoluteUrl(socialImage.url)
+  const fitsWithSiteName = formatPageTitle(post.title).length <= MAX_TITLE_LENGTH
+  const socialTitle = fitsWithSiteName ? formatPageTitle(post.title) : post.title
 
   return {
-    title: post.title,
+    title: fitsWithSiteName ? post.title : { absolute: post.title },
     description: post.description,
     alternates: {
       canonical: url,
     },
     openGraph: {
-      title: formatPageTitle(post.title),
+      title: socialTitle,
       description: post.description,
       url,
       type: "article",
+      siteName: siteContent.name,
+      locale: "en_US",
       publishedTime: `${post.date}T00:00:00.000Z`,
       modifiedTime: post.updatedAt,
+      authors: [absoluteUrl("/about")],
       tags: post.tags,
-      images: imageUrl ? [{ url: imageUrl }] : undefined,
+      images: [{ url: imageUrl }],
     },
     twitter: {
       card: "summary_large_image",
-      title: formatPageTitle(post.title),
+      title: socialTitle,
       description: post.description,
-      images: imageUrl ? [imageUrl] : undefined,
+      images: [imageUrl],
     },
   }
 }
@@ -90,8 +94,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     dateModified: post.updatedAt,
     author: {
       "@type": "Person",
+      "@id": personId,
       name: siteContent.name,
-      url: siteUrl,
+      url: absoluteUrl("/about"),
     },
     mainEntityOfPage: {
       "@type": "WebPage",
@@ -99,7 +104,16 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     },
     keywords: post.tags.join(", "),
     wordCount: post.wordCount,
-    image: mediaImage ?? undefined,
+    image: mediaImage ? toAbsoluteUrl(mediaImage) : undefined,
+  }
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { name: siteContent.name, item: absoluteUrl("/") },
+      { name: blogsPageContent.meta.title, item: absoluteUrl("/blogs") },
+      { name: post.title, item: postUrl },
+    ].map((crumb, index) => ({ "@type": "ListItem", position: index + 1, ...crumb })),
   }
 
   return (
@@ -108,6 +122,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(blogPostingSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
 
       <Link

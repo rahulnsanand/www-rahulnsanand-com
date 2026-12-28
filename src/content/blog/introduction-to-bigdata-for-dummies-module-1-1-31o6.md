@@ -1,6 +1,6 @@
 ---
 title: "Get Started with BigData for dummies [Module 1.1]"
-description: "Data being the most valuable resource on planet, ever wanted to learn how petabytes worth of it is pr..."
+description: "Data is the most valuable resource on the planet. Learn the basics of how petabytes of it are processed, in Module 1.1 of BigData for Dummies."
 date: "2020-06-07"
 tags:
   - bigdata
@@ -162,7 +162,7 @@ Catch you guys in the next Module!
 
 The Next Module is out Now! 
 Check it out here to continue your course!
-[Module 1.2 Introduction to Hadoop](https://dev.to/theflopguy/introduction-to-hadoop-for-dummies-module1-2-21bm).
+[Module 1.2 Introduction to Hadoop](/blogs/introduction-to-hadoop-for-dummies-module1-2-21bm).
 
 Ciao!
 

@@ -17,6 +17,7 @@ export function ProjectsShowcase({
   return (
     <section className="projects-page" aria-label="Projects">
       <FooterAccentText text={projectsPageCopy.footerAccent} />
+      <h1 className="projects-section-sr-title">{projectsPageCopy.meta.title}</h1>
 
       <section className="projects-section" aria-labelledby="projects-highlight-heading">
         <div className="projects-section-head">

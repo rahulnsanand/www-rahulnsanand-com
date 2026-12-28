@@ -1,6 +1,6 @@
 ---
 title: "Introduction to Hive for dummies [Module1.3]"
-description: "Why is HiveQL preferred over SQL for BigData? What is Hive? Is it just a simple DBMS like language? L..."
+description: "What Hive is, why HiveQL is preferred over SQL for BigData, and where Hive fits in the Hadoop ecosystem. Module 1.3 of BigData for Dummies."
 date: "2020-06-13"
 tags:
   - bigdata
@@ -13,7 +13,7 @@ mediumUrl: "https://medium.com/@rahulnsanand/introduction-to-hive-for-dummies-mo
 ---
 Why is HiveQL preferred over SQL for BigData? What is Hive? Is it just a simple DBMS like language? Let’s find out in this Module.
 
-Hey Pals! Welcome to Module 1.3 Introduction to Hive. If you are new here, check out [Module 1.1 for Introduction of BigData](https://dev.to/theflopguy/introduction-to-bigdata-for-dummies-module-1-1-31o6).
+Hey Pals! Welcome to Module 1.3 Introduction to Hive. If you are new here, check out [Module 1.1 for Introduction of BigData](/blogs/introduction-to-bigdata-for-dummies-module-1-1-31o6).
 
 In this module, we will be discussing the basic theory of why Hive is part of the Hadoop ecosystem and termed a BigData Technology.
 

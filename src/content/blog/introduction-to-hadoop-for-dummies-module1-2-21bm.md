@@ -1,6 +1,6 @@
 ---
 title: "Introduction to Hadoop for dummies [Module1.2]"
-description: "Ever wondered why Hadoop is such a big deal? Why does almost every bigdata concept begin and end with..."
+description: "Why Hadoop is such a big deal, why so many BigData concepts start and end with it, and how it stores and processes large datasets. Module 1.2."
 date: "2020-06-09"
 tags:
   - bigdata
@@ -13,7 +13,7 @@ mediumUrl: "https://medium.com/@rahulnsanand/introduction-to-hadoop-for-dummies-
 ---
 Ever wondered why Hadoop is such a big deal? Why does almost every bigdata concept begin and end with Hadoop? Is it really necessary to know the concept of Hadoop to be able to get into the stream of BigData? Let’s find out!
 
-Hey pals, welcome to Module 1.2. If you are new here, check out [Module 1.1 for Introduction of BigData](https://dev.to/theflopguy/introduction-to-bigdata-for-dummies-module-1-1-31o6).
+Hey pals, welcome to Module 1.2. If you are new here, check out [Module 1.1 for Introduction of BigData](/blogs/introduction-to-bigdata-for-dummies-module-1-1-31o6).
 
 Here, we are going to learn about Hadoop and why we need to understand the basic concepts of Hadoop and its ecosystem. We will also learn why it’s used and how it's used. Understanding these concepts is crucial for you to be able to understand the truth behind the functionality of how Hadoop does its thing when we get to a practical approach in Module 2.x series.
 
