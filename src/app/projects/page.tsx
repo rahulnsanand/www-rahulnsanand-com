@@ -2,23 +2,16 @@ import type { Metadata } from "next";
 import { ProjectsShowcase } from "@/components/projects/projects-showcase";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { getProjectsPageData, projectsPageCopy } from "@/lib/projects";
+import { buildPageMetadata } from "@/lib/seo";
 import { absoluteUrl, formatPageTitle } from "@/lib/site";
 
 const canonical = absoluteUrl("/projects");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: projectsPageCopy.meta.title,
   description: projectsPageCopy.meta.description,
-  alternates: {
-    canonical,
-  },
-  openGraph: {
-    title: formatPageTitle(projectsPageCopy.meta.title),
-    description: projectsPageCopy.meta.description,
-    url: canonical,
-    type: "website",
-  },
-};
+  path: "/projects",
+});
 
 export default async function ProjectsPage() {
   const { highlightedProjects, otherProjects } = await getProjectsPageData();

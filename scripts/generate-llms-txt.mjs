@@ -1,5 +1,6 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { postModifiedDate } from "./lib/content-dates.mjs";
 import { parseFrontmatter, readString, readStringList } from "./lib/frontmatter.mjs";
 import { resolveSiteUrl } from "./lib/site-url.mjs";
 
@@ -94,7 +95,6 @@ async function readBlogPosts(siteUrl) {
       const fullPath = path.join(BLOG_CONTENT_DIR, entry.name);
       const slug = entry.name.replace(/\.md$/i, "");
       const raw = await fs.readFile(fullPath, "utf8");
-      const stat = await fs.stat(fullPath);
       const { frontmatter, body } = readPostFrontmatter(raw);
       const text = markdownToText(body);
       const wordCount = text.split(/\s+/).filter(Boolean).length;
@@ -106,7 +106,7 @@ async function readBlogPosts(siteUrl) {
         description: frontmatter.description,
         date: frontmatter.date,
         publishedAt: toIsoStartOfDay(frontmatter.date),
-        updatedAt: stat.mtime.toISOString(),
+        updatedAt: postModifiedDate(fullPath, frontmatter.date).toISOString(),
         tags: frontmatter.tags,
         coverImage: frontmatter.coverImage,
         youtubeUrl: frontmatter.youtubeUrl,

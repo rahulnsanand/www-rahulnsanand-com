@@ -1,12 +1,22 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { lastCommitDate, postModifiedDate } from "./lib/content-dates.mjs";
+import { parseFrontmatter, readString } from "./lib/frontmatter.mjs";
 import { resolveSiteUrl } from "./lib/site-url.mjs";
 
 const ROOT = process.cwd();
 const APP_DIR = path.join(ROOT, "src", "app");
-const BLOG_CONTENT_DIR = path.join(ROOT, "src", "content", "blog");
-const PUBLIC_DIR = path.join(ROOT, "public");
+const CONTENT_DIR = path.join(ROOT, "src", "content");
+const BLOG_CONTENT_DIR = path.join(CONTENT_DIR, "blog");
 const OUTPUT_FILE = path.join(APP_DIR, "sitemap.ts");
+
+const PAGE_CONTENT_FILES = {
+  "/": "home.json",
+  "/about": "about.json",
+  "/blogs": "blogs-page.json",
+  "/contact": "contact.json",
+  "/projects": "projects.json",
+};
 
 async function walkFiles(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
@@ -39,61 +49,44 @@ function routeFromPageFile(filePath) {
   return `/${segments.join("/")}`;
 }
 
-function formatDateIso(date) {
-  return date.toISOString();
+async function readBlogRoutes() {
+  const entries = await fs.readdir(BLOG_CONTENT_DIR, { withFileTypes: true });
+  const files = entries.filter((entry) => entry.isFile() && entry.name.endsWith(".md"));
+
+  return Promise.all(
+    files.map(async (entry) => {
+      const fullPath = path.join(BLOG_CONTENT_DIR, entry.name);
+      const { frontmatter } = parseFrontmatter(await fs.readFile(fullPath, "utf8"));
+      const route = `/blogs/${entry.name.replace(/\.md$/i, "")}`;
+      return [route, postModifiedDate(fullPath, readString(frontmatter, "date"))];
+    }),
+  );
 }
 
-async function fileStatIfExists(filePath) {
-  try {
-    return await fs.stat(filePath);
-  } catch {
-    return null;
-  }
+function latest(dates) {
+  const known = dates.filter(Boolean);
+  return known.length ? new Date(Math.max(...known.map((date) => date.getTime()))) : null;
 }
 
 async function main() {
   const siteUrl = await resolveSiteUrl();
   const allFiles = await walkFiles(APP_DIR);
-
-  const pageFiles = allFiles.filter(isPageFile);
+  const blogRoutes = await readBlogRoutes();
 
   const routeMap = new Map();
-  for (const file of pageFiles) {
+  for (const file of allFiles.filter(isPageFile)) {
     const route = routeFromPageFile(file);
     if (!route) continue;
 
-    const stat = await fs.stat(file);
-    const existing = routeMap.get(route);
-    if (!existing || stat.mtime > existing.lastModified) {
-      routeMap.set(route, { lastModified: stat.mtime, sourceFile: file });
-    }
+    const contentFile = PAGE_CONTENT_FILES[route];
+    routeMap.set(route, lastCommitDate(contentFile ? path.join(CONTENT_DIR, contentFile) : file));
   }
 
-  try {
-    const blogEntries = await fs.readdir(BLOG_CONTENT_DIR, { withFileTypes: true });
-    for (const blogEntry of blogEntries) {
-      if (!blogEntry.isFile() || !blogEntry.name.endsWith(".md")) continue;
-
-      const slug = blogEntry.name.replace(/\.md$/i, "");
-      const route = `/blogs/${slug}`;
-      const stat = await fs.stat(path.join(BLOG_CONTENT_DIR, blogEntry.name));
-      routeMap.set(route, { lastModified: stat.mtime, sourceFile: path.join(BLOG_CONTENT_DIR, blogEntry.name) });
-    }
-  } catch {
-    // Blog directory may not exist in early project setup.
+  if (routeMap.has("/blogs")) {
+    routeMap.set("/blogs", latest([routeMap.get("/blogs"), ...blogRoutes.map(([, date]) => date)]));
   }
 
-  const generatedArtifacts = [
-    { route: "/llms.txt", file: path.join(PUBLIC_DIR, "llms.txt") },
-    { route: "/llms-full.txt", file: path.join(PUBLIC_DIR, "llms-full.txt") },
-    { route: "/seo/content-index.json", file: path.join(PUBLIC_DIR, "seo", "content-index.json") },
-  ];
-
-  for (const artifact of generatedArtifacts) {
-    const stat = await fileStatIfExists(artifact.file);
-    if (!stat) continue;
-    routeMap.set(artifact.route, { lastModified: stat.mtime, sourceFile: artifact.file });
-  }
+  for (const [route, date] of blogRoutes) routeMap.set(route, date);
 
   const allRoutes = [...routeMap.entries()].sort((a, b) => {
     if (a[0] === "/") return -1;
@@ -102,12 +95,10 @@ async function main() {
   });
 
   const items = allRoutes
-    .map(
-      ([route, data]) =>
-        `    { url: \`${siteUrl}${route}\`, lastModified: new Date("${formatDateIso(data.lastModified)}"), changeFrequency: "weekly", priority: ${
-          route === "/" ? "1" : route.startsWith("/blogs/") ? "0.8" : "0.7"
-        } },`,
-    )
+    .map(([route, date]) => {
+      const lastModified = date ? `, lastModified: new Date("${date.toISOString()}")` : "";
+      return `    { url: \`${siteUrl}${route}\`${lastModified} },`;
+    })
     .join("\n");
 
   const content = `import type { MetadataRoute } from "next";
@@ -117,7 +108,7 @@ async function main() {
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-${items || "    { url: `${siteUrl}/`, lastModified: new Date(), changeFrequency: \"weekly\", priority: 1 },"}
+${items}
   ];
 }
 `;

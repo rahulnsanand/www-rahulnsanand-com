@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -16,6 +17,10 @@ const linkIcons = {
   "arrow-up-right": ArrowUpRight,
   envelope: EnvelopeSimple,
 } satisfies Record<NotFoundLinkIcon, typeof House>;
+
+export const metadata: Metadata = {
+  title: notFoundContent.title,
+};
 
 export default function NotFound() {
   return (

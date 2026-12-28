@@ -1,5 +1,6 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { postModifiedDate } from "./lib/content-dates.mjs";
 import { parseFrontmatter, readString, readStringList } from "./lib/frontmatter.mjs";
 
 const ROOT = process.cwd();
@@ -46,7 +47,6 @@ async function main() {
     files.map(async (entry) => {
       const fullPath = path.join(BLOG_CONTENT_DIR, entry.name);
       const raw = await fs.readFile(fullPath, "utf8");
-      const stat = await fs.stat(fullPath);
       const { frontmatter, body } = readPostFrontmatter(raw);
 
       if (!isValidDate(frontmatter.date)) {
@@ -69,7 +69,7 @@ async function main() {
         content: body,
         wordCount,
         readingTimeMinutes: getReadingTimeMinutes(body),
-        updatedAt: stat.mtime.toISOString(),
+        updatedAt: postModifiedDate(fullPath, frontmatter.date).toISOString(),
       };
     }),
   );

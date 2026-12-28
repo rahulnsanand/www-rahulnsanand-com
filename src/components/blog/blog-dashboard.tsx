@@ -141,7 +141,6 @@ export function BlogDashboard({ posts }: BlogDashboardProps) {
 
   const recentPosts = normalizedQuery ? searchResults.slice(0, 3) : posts.slice(0, 3)
   const previousPostsAll = posts.slice(3)
-  const previousPosts = previousPostsAll.slice(0, visiblePreviousCount)
   const hasMorePreviousPosts = visiblePreviousCount < previousPostsAll.length
 
   return (
@@ -214,8 +213,8 @@ export function BlogDashboard({ posts }: BlogDashboardProps) {
             </div>
 
             <ol className="blogs-earlier-list">
-              {previousPosts.map((post) => (
-                <li key={post.slug} className="blogs-earlier-item">
+              {previousPostsAll.map((post, index) => (
+                <li key={post.slug} className="blogs-earlier-item" hidden={index >= visiblePreviousCount}>
                   <BlogRow post={post} />
                 </li>
               ))}
